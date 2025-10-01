@@ -1,0 +1,84 @@
+/* General */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #f5f8fa;
+  color: #070707;
+  padding-top: 70px; /* space for navbar */
+}
+
+/* Navbar */
+.navbar {
+  background-color: #1b7642;
+}
+
+/* Login Section */
+.login-section {
+  color: #484848;
+  min-height: calc(100vh - 70px);
+  display: flex;
+  align-items: center;
+}
+
+.login-card {
+  background: #fff;
+  border-radius: 15px;
+  padding: 40px 30px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+}
+
+.login-card h2 {
+  color: #1b1b1b;
+}
+
+.login-card .btn-primary {
+  background-color: #F1C40F;
+  border: none;
+  color: #1b1b1b;
+  font-weight: 600;
+  padding: 12px;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+}
+
+.login-card .btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+.login-card .btn-outline-dark, 
+.login-card .btn-outline-primary {
+  border-radius: 50px;
+  font-weight: 500;
+  padding: 10px;
+}
+
+.login-card a {
+  color: #1b7642;
+  text-decoration: none;
+}
+
+.login-card a:hover {
+  text-decoration: underline;
+}
+
+/* Footer */
+footer {
+  background: #1b7642;
+  font-size: 0.9rem;
+}
+footer h5, footer h6 {
+  color: #fff;
+}
+footer a {
+  color: #f1f1f1;
+}
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 991px) {
+  .login-section {
+    padding: 50px 15px;
+  }
+}

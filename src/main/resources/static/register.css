@@ -1,0 +1,75 @@
+/* General */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg,#EAF6F1,#DFF5E6);
+  color: #333;
+  padding-top: 70px; /* space for fixed navbar */
+}
+
+/* Navbar */
+.navbar {
+  background: #1b7642;
+  box-shadow: 0 4px 15px rgba(100, 136, 190, 0.1);
+}
+.navbar-brand { font-weight: 700; font-size: 1.8rem; color: #F1C40F; }
+.nav-link { color: #fff !important; transition: 0.3s; }
+.nav-link:hover { color: #F1C40F !important; }
+
+/* Register Section */
+.register-section {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 15px;
+}
+
+.register-card {
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  max-width: 450px;
+  width: 100%;
+}
+
+.register-card h2 {
+  color: #172033;
+  font-weight: 700;
+}
+
+.register-card input {
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  padding: 10px 15px;
+}
+
+.register-card button {
+  background-color: #F1C40F;
+  color: #1b1b1b;
+  font-weight: 600;
+  padding: 10px;
+  border-radius: 50px;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.register-card button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.register-card p a {
+  color: #1b7642;
+  text-decoration: none;
+}
+
+.register-card p a:hover {
+  color: #F1C40F;
+}
+
+/* Footer */
+footer {
+  background: #1b7642;
+  padding: 20px 0;
+  color: #fff;
+}

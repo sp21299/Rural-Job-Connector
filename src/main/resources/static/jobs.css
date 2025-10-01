@@ -1,0 +1,55 @@
+/* General */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+body { background: #f9f9f9; color: #333; padding-top: 70px;}
+/* Ensure page content does not go under fixed navbar */
+
+
+/* Or for the Jobs section only */
+.jobs-section {
+    padding-top: 100px; /* ensures it starts below navbar */
+}
+
+/* Navbar */
+.navbar { background: #1b7642; }
+.navbar-brand { font-weight: 700; font-size: 1.6rem; color: #F1C40F !important; }
+.nav-link { color: #fff !important; }
+.nav-link.active { color: #F1C40F !important; }
+
+/* Jobs Section */
+.jobs h2 { color: #1b7642; }
+.job-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+}
+.job-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+}
+.job-card h5 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: #2c3e50;
+}
+.job-card p {
+  font-size: 0.95rem;
+  color: #555;
+}
+.btn-apply {
+  background: #F1C40F;
+  border: none;
+  color: #1b1b1b;
+  font-weight: 600;
+  padding: 0.5rem 1.5rem;
+  border-radius: 30px;
+  transition: 0.3s ease;
+}
+.btn-apply:hover {
+  background: #d4a90d;
+}
+
+/* Footer */
+footer { background: #1b7642; }

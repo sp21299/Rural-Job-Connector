@@ -1,0 +1,173 @@
+/* General */
+body, html {
+  font-family: 'Poppins', sans-serif;
+  scroll-behavior: smooth;
+  margin: 0;
+  padding: 0;
+  background: #f4f9f6;
+}
+
+/* Navbar */
+.navbar {
+  background: #1E6B4D; /* deep green */
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+.logo-gradient {
+  color: #FFD700; /* gold accent */
+  font-weight: 700;
+  font-size: 1.8rem;
+}
+
+/* Hero Section */
+.about-hero {
+  height: 80vh;
+  background: linear-gradient(135deg, #1E6B4D, #28A745, #66BB6A);
+  display: flex;
+  align-items: center;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-content {
+  max-width: 650px;
+  padding-left: 2rem;
+  animation: slideIn 1s ease-out;
+}
+
+.hero-title {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.hero-subtitle {
+  font-size: 1.3rem;
+  margin-bottom: 1.5rem;
+  color: #e0f2f1;
+}
+
+/* Buttons */
+.btn-gradient {
+  background: #FFD700; /* gold button */
+  color: #1E6B4D;
+  font-weight: 600;
+  padding: 0.8rem 2rem;
+  border-radius: 50px;
+  transition: all 0.4s ease;
+}
+.btn-gradient:hover {
+  background: #fff;
+  color: #1E6B4D;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* Mission Section */
+.mission-section h2 {
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #1E6B4D;
+}
+.mission-section p {
+  font-size: 1rem;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* Values Section */
+.values-section {
+  background-color: #eaf6f1;
+  padding: 4rem 2rem;
+}
+.value-card {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  transition: all 0.4s ease;
+  text-align: center;
+}
+.value-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+.value-card h4 { color: #1E6B4D; margin-bottom: 1rem; }
+.value-card p { color: #555; line-height: 1.6; }
+
+/* Impact Section */
+.impact-card {
+  background: #fff;
+  border-radius: 50%;
+  width: 140px;
+  height: 140px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-weight: 700;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  transition: transform 0.4s, box-shadow 0.4s;
+}
+.impact-card:hover {
+  transform: scale(1.15) rotate(2deg);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+.counter {
+  font-size: 2rem;
+  color: #28A745;
+}
+
+/* CTA Section */
+.cta-section {
+  background: #28A745;
+  color: #fff;
+  text-align: center;
+  padding: 3rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+.cta-section .btn {
+  border-radius: 50px;
+  padding: 0.8rem 2rem;
+  font-weight: 600;
+  background: #FFD700;
+  color: #1E6B4D;
+  transition: all 0.3s;
+}
+.cta-section .btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+/* Footer */
+footer {
+  background: #1E6B4D;
+  color: #fff;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+footer a {
+  color: #FFD700;
+  text-decoration: none;
+  transition: 0.3s;
+}
+footer a:hover {
+  color: #fff;
+}
+
+/* Animations */
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-50px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Responsive */
+@media (max-width:768px) {
+  .hero-title { font-size: 2rem; }
+  .hero-subtitle { font-size: 1rem; }
+  .impact-card { width: 120px; height: 120px; }
+  .hero-content { padding-left: 1rem; }
+  .value-card { padding: 1.5rem; }
+}

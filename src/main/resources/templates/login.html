@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Rural Job Connector</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">🌿 Rural Job Connector</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="/home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="/jobs">Jobs</a></li>
+          <li class="nav-item"><a class="nav-link" href="/about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="/contact">Contact</a></li>
+        </ul>
+        <div class="ms-lg-3">
+          <a href="/login" class="btn btn-outline-light me-2">Login</a>
+          <a href="/register" class="btn btn-light text-success fw-bold">Register</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Login Section -->
+  <section class="login-section">
+    <div class="container">
+      <div class="row justify-content-center align-items-center min-vh-100">
+        
+        <!-- Left side - info panel -->
+        <div class="col-lg-6 d-none d-lg-block">
+          <div class="text-dark p-5">
+            <h1 class="fw-bold">Welcome to Rural Job Connector</h1>
+            <p class="lead mt-3">
+              Connecting rural talent with local opportunities. Sign in to access your dashboard, apply for jobs, and manage your profile.
+            </p>
+            <img src="https://tse3.mm.bing.net/th/id/OIP.gBD08_H0gWnSsGgLLV8JHQHaFX?w=4604&h=3340&rs=1&pid=ImgDetMain&o=7&rm=3" 
+                 alt="Login Illustration" 
+                 class="img-fluid mt-4 rounded">
+          </div>
+        </div>
+
+        <!-- Right side - login form -->
+        <div class="col-lg-5 col-md-8">
+          <div class="login-card shadow p-5 rounded-4 bg-white">
+            <h2 class="text-center mb-4 fw-bold">Sign In</h2>
+
+            <!-- Social Login Buttons -->
+            <div class="d-grid gap-2 mb-4">
+              <button class="btn btn-outline-dark"><i class="bi bi-google me-2"></i>Login with Google</button>
+              <button class="btn btn-outline-primary"><i class="bi bi-facebook me-2"></i>Login with Facebook</button>
+            </div>
+            <div class="text-center text-muted mb-3">or login with email</div>
+
+            <div th:if="${error}" class="alert alert-danger text-center" th:text="${error}"></div>
+
+            <!-- Login Form -->
+            <form th:action="@{/login}" method="post">
+              <div class="mb-3">
+                <label for="email" class="form-label fw-semibold">Email address</label>
+                <input type="email" class="form-control form-control-lg" id="email" name="email" placeholder="Enter your email" required>
+              </div>
+              <div class="mb-3">
+                <label for="password" class="form-label fw-semibold">Password</label>
+                <input type="password" class="form-control form-control-lg" name="password" id="password" placeholder="Enter your password" required>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="rememberMe">
+                  <label class="form-check-label" for="rememberMe">Remember me</label>
+                </div>
+                <a href="/forgot-password" class="text-decoration-none">Forgot Password?</a>
+              </div>
+              <div class="d-grid mb-3">
+                <button type="submit" class="btn btn-primary btn-lg fw-bold">Login</button>
+              </div>
+              <p class="text-center text-muted mb-0">Don't have an account? <a href="/register" class="fw-bold text-success">Sign Up</a></p>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer text-white pt-5 pb-3">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <h5 class="fw-bold">Rural Job Connector</h5>
+          <p>Connecting rural talent with local opportunities for a better future.</p>
+        </div>
+        <div class="col-md-3 mb-3">
+          <h6>Quick Links</h6>
+          <ul class="list-unstyled">
+            <li><a href="/home" class="text-white-50 text-decoration-none">Home</a></li>
+            <li><a href="/jobs" class="text-white-50 text-decoration-none">Jobs</a></li>
+            <li><a href="/about" class="text-white-50 text-decoration-none">About</a></li>
+            <li><a href="/contact" class="text-white-50 text-decoration-none">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3 mb-3">
+          <h6>Follow Us</h6>
+          <a href="#" class="text-white-50 me-3"><i class="bi bi-facebook fs-4"></i></a>
+          <a href="#" class="text-white-50 me-3"><i class="bi bi-twitter fs-4"></i></a>
+          <a href="#" class="text-white-50"><i class="bi bi-linkedin fs-4"></i></a>
+        </div>
+      </div>
+      <hr class="border-light">
+      <p class="text-center text-white-50 mb-0">&copy; 2025 Rural Job Connector. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

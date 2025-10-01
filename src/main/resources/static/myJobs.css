@@ -1,0 +1,104 @@
+/* General */
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #f9f9f9;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #28A745;
+  padding: 10px 20px;
+}
+.logo {
+  color: #fff;
+  font-size: 20px;
+  font-weight: bold;
+}
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 15px;
+}
+.nav-links li a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+}
+.nav-links li a.active {
+  text-decoration: underline;
+}
+
+/* Hero Section */
+.hero {
+  background: #eafbe9;
+  padding: 40px 20px;
+  text-align: center;
+}
+.hero h1 {
+  color: #28A745;
+  font-size: 28px;
+}
+.hero p {
+  font-size: 16px;
+  margin-top: 5px;
+}
+
+/* Jobs Section */
+.jobs-container {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+.job-card {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+  padding: 20px;
+}
+.job-card h2 {
+  color: #28A745;
+  margin-bottom: 10px;
+}
+.job-card p {
+  margin: 5px 0;
+}
+.job-card.ongoing {
+  border-left: 5px solid #ffc107;
+}
+.job-card.completed {
+  border-left: 5px solid #28A745;
+}
+
+/* Buttons */
+.btn-complete, .btn-feedback {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 8px 15px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 500;
+}
+.btn-complete {
+  background: #28A745;
+  color: #fff;
+}
+.btn-feedback {
+  background: #007bff;
+  color: #fff;
+}
+
+/* Footer */
+footer {
+  background: #28A745;
+  color: #fff;
+  text-align: center;
+  padding: 15px 10px;
+  margin-top: 30px;
+}

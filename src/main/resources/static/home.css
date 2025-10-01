@@ -1,0 +1,147 @@
+/* ==========================
+   General Styles
+========================== */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f8f9fa;
+}
+
+a {
+    text-decoration: none;
+}
+
+h2, h3, h4, h5, h6 {
+    font-weight: 600;
+}
+
+/* ==========================
+   Navbar
+========================== */
+.navbar {
+    padding: 0.8rem 1rem;
+    background-color: #28a745 !important; /* green */
+}
+
+.nav-link {
+    font-weight: 500;
+}
+
+.nav-link.active {
+    font-weight: 700;
+    color: #fff !important;
+}
+
+/* ==========================
+   Dashboard Hero / Stats
+========================== */
+.dashboard-hero {
+    padding-top: 100px; /* space for fixed navbar */
+}
+
+.stats-card {
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+}
+
+.stats-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* ==========================
+   Profile Completion Bar
+========================== */
+.progress {
+    height: 15px;
+    border-radius: 10px;
+    background-color: #e9ecef;
+}
+
+.progress-bar {
+    font-weight: 600;
+    text-align: center;
+}
+
+/* ==========================
+   Quick Actions
+========================== */
+.quick-actions .btn {
+    min-width: 150px;
+    transition: all 0.3s;
+}
+
+.quick-actions .btn:hover {
+    transform: translateY(-3px);
+}
+
+/* ==========================
+   Recommended Jobs
+========================== */
+.job-card {
+    background-color: #ffffff;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.job-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.job-card h5 {
+    font-weight: 700;
+}
+
+.job-card .badge {
+    font-size: 0.75rem;
+}
+
+/* Buttons in job cards */
+.job-card .btn {
+    font-size: 0.85rem;
+}
+
+/* ==========================
+   Footer
+========================== */
+.footer {
+    background-color: #28a745;
+    padding: 20px 0;
+}
+
+.footer a {
+    color: #ffffff;
+    transition: color 0.3s;
+}
+
+.footer a:hover {
+    color: #d4edda;
+}
+
+/* ==========================
+   Responsive Design
+========================== */
+@media (max-width: 768px) {
+    .quick-actions .btn {
+        min-width: 120px;
+        font-size: 0.8rem;
+    }
+
+    .dashboard-hero {
+        padding-top: 120px;
+    }
+
+    .stats-card p.display-6 {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .job-card .d-flex {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .job-card a.btn {
+        width: 100%;
+    }
+}

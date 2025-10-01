@@ -1,0 +1,56 @@
+package com.project.rural_job_connector.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+
+import jakarta.servlet.http.HttpSession;
+import org.springframework.web.bind.annotation.PostMapping;
+
+import com.project.rural_job_connector.dto.UserDto;
+import com.project.rural_job_connector.service.UserService;
+
+
+
+@Controller
+public class UserController {
+
+    @Autowired
+    private UserService userService;
+
+    @GetMapping("/dashboard")
+    public String userDashboard(HttpSession session) {
+        if(session.getAttribute("email") == null) {
+            return "redirect:/login";
+        }
+        return "redirect:/worker/home";
+    }
+    @PostMapping("/register")
+    public String registerUser(@ModelAttribute UserDto userDto) {
+        userService.registerUser(userDto);
+        return "redirect:/login";
+    }
+    @GetMapping("/login")
+    public String login() {
+        return "login";
+    }
+   @PostMapping("/login")
+    public String userLogin(@ModelAttribute UserDto userDto, HttpSession session, Model model) {
+    boolean success = userService.loginUser(userDto);
+    if(success) {
+        session.setAttribute("email", userDto.getEmail());
+        return "redirect:/worker/home";
+    } else {
+        model.addAttribute("error", "Invalid email or password");
+        return "login"; // reload login page with error
+    }
+}  
+    @GetMapping("/logout")
+    public String logout(HttpSession session) {
+        session.invalidate();
+        return "redirect:/login";
+    }
+    
+}

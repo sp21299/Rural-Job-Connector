@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jobs - Rural Job Connector</title>
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="jobs.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">🌿 Rural Job Connector</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+           <li class="nav-item"><a class="nav-link " href="/index">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="/jobs">Jobs</a></li>
+          <li class="nav-item"><a class="nav-link" href="/about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="/contact">Contact</a></li>
+        </ul>
+        <div class="ms-lg-3">
+          <a href="#" class="btn btn-outline-light me-2">Login</a>
+          <a href="#" class="btn btn-light text-success fw-bold">Register</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Jobs Section -->
+  <section class="jobs py-5">
+    <div class="container">
+      <h2 class="text-center fw-bold mb-5">Available Jobs</h2>
+      
+      <!-- Search + Filter -->
+      <div class="row mb-4">
+        <div class="col-md-8">
+          <input type="text" class="form-control" placeholder="Search jobs...">
+        </div>
+        <div class="col-md-4">
+          <select class="form-select">
+            <option selected>Filter by Category</option>
+            <option>Construction</option>
+            <option>Agriculture</option>
+            <option>Handicrafts</option>
+            <option>Services</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Job Cards -->
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="job-card">
+            <h5>Farm Helper</h5>
+            <p><i class="bi bi-geo-alt"></i> Nashik, Maharashtra</p>
+            <p>Assist in harvesting and irrigation work. Part-time available.</p>
+            <button class="btn btn-apply">Apply Now</button>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="job-card">
+            <h5>Construction Worker</h5>
+            <p><i class="bi bi-geo-alt"></i> Pune, Maharashtra</p>
+            <p>Looking for skilled laborers for house construction projects.</p>
+            <button class="btn btn-apply">Apply Now</button>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="job-card">
+            <h5>Handicraft Artisan</h5>
+            <p><i class="bi bi-geo-alt"></i> Jaipur, Rajasthan</p>
+            <p>Work on traditional crafts with local artisans. Flexible hours.</p>
+            <button class="btn btn-apply">Apply Now</button>
+          </div>
+        </div>
+        <div class="col-md-4">
+  <div class="job-card">
+    <h5>Dairy Farm Assistant</h5>
+    <p><i class="bi bi-geo-alt"></i> Kolhapur, Maharashtra</p>
+    <p>Assist in milking and feeding livestock. Experience preferred.</p>
+    <button class="btn btn-apply">Apply Now</button>
+  </div>
+</div>
+
+<div class="col-md-4">
+  <div class="job-card">
+    <h5>Local Tour Guide</h5>
+    <p><i class="bi bi-geo-alt"></i> Udaipur, Rajasthan</p>
+    <p>Guide tourists through local attractions. Must know English and local language.</p>
+    <button class="btn btn-apply">Apply Now</button>
+  </div>
+</div>
+
+<div class="col-md-4">
+  <div class="job-card">
+    <h5>Handloom Weaver</h5>
+    <p><i class="bi bi-geo-alt"></i> Varanasi, Uttar Pradesh</p>
+    <p>Create traditional handloom products. Knowledge of weaving techniques required.</p>
+    <button class="btn btn-apply">Apply Now</button>
+  </div>
+</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer text-white pt-5 pb-3">
+    <div class="container">
+      <p class="text-center text-white-50 mb-0">&copy; 2025 Rural Job Connector. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
