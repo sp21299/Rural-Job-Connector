@@ -1,11 +1,10 @@
 package com.project.rural_job_connector.controller;
 
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 
-
-
+import jakarta.servlet.http.HttpSession;
 
 @Controller
 public class BasicController {
@@ -20,6 +19,7 @@ public class BasicController {
     }
     @GetMapping("/jobs")
     public String jobs() {
+        
         return "jobs";
     }
      @GetMapping("/contact")
@@ -31,6 +31,8 @@ public class BasicController {
     public String myJobs() {
         return "/worker/myJobs";
     }
+   
+    
      @GetMapping("/notification")
     public String notification() {
         return "/worker/notification";
@@ -40,12 +42,10 @@ public class BasicController {
         return "/worker/test";
     }
     
-    @GetMapping("/register")
-    public String register() {
-        return "/register";
-    }
     @GetMapping("/worker/home")
-    public String dashboard() {
+    public String dashboard(HttpSession session,Model model) {
+        String username = (String) session.getAttribute("username").toString();
+        model.addAttribute("username", username);
         return "/worker/home";
     }
     @GetMapping("/newJob")

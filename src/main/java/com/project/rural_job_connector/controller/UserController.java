@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.web.bind.annotation.PostMapping;
 
+import com.project.rural_job_connector.Entity.User;
 import com.project.rural_job_connector.dto.UserDto;
 import com.project.rural_job_connector.service.UserService;
 
@@ -27,11 +28,18 @@ public class UserController {
     //     }
     //     return "redirect:/worker/home";
     // }
+    
+    @GetMapping("/register")
+    public String register() {
+        return "/register";
+    }
     @PostMapping("/register")
     public String registerUser(@ModelAttribute UserDto userDto) {
+        
         userService.registerUser(userDto);
         return "redirect:/login";
     }
+
     @GetMapping("/login")
     public String login() {
         return "login";
@@ -40,7 +48,12 @@ public class UserController {
     public String userLogin(@ModelAttribute UserDto userDto, HttpSession session, Model model) {
     boolean success = userService.loginUser(userDto);
     if(success) {
-        session.setAttribute("email", userDto.getEmail());
+          User fullUser = userService.getUserByEmail(userDto.getEmail());
+
+        // Store useful info in session
+        session.setAttribute("email", fullUser.getEmail());
+        session.setAttribute("username", fullUser.getName()); // <-- here is your username
+
         return "redirect:/worker/home";
     } else {
         model.addAttribute("error", "Invalid email or password");

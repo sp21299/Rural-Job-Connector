@@ -48,22 +48,32 @@ public class UserService {
     public User findByEmail(String email) {
         return userRepository.findByEmail(email);
     }
-    public void updateUser(User updatedUser, String email) {
-        User existingUser = userRepository.findByEmail(email);
-        if (existingUser != null) {
-            // Update fields
-            existingUser.setName(updatedUser.getName());
-            existingUser.setLocation(updatedUser.getLocation());
-            existingUser.setSkills(updatedUser.getSkills());
-            existingUser.setExperience(updatedUser.getExperience());
-            // Save updated user
-            userRepository.save(existingUser);
-        }
-    }
+    // public void updateUser(User updatedUser, String email) {
+    //     User existingUser = userRepository.findByEmail(email);
+    //     if (existingUser != null) {
+    //         // Update fields
+    //         existingUser.setName(updatedUser.getName());
+    //         existingUser.setLocation(updatedUser.getLocation());
+    //         existingUser.setSkills(updatedUser.getSkills());
+    //         existingUser.setExperience(updatedUser.getExperience());
+    //         // Save updated user
+    //         userRepository.save(existingUser);
+    //     }
+    // }
 
-    public void updateUser(User user) {
-          userRepository.save(user);
-        }
+//     public UserDto getUserByEmail(String email) {
+//     User user = userRepository.findByEmail(email);
+//     if (user != null) {
+//         UserDto dto = new UserDto();
+//         dto.setName(user.getName());
+//         dto.setEmail(user.getEmail());
+//         return dto;
+//     }
+//     return null;
+// }
+
+   public void saveUser(User user) {
+    userRepository.save(user);
+   }
 }
-
 
