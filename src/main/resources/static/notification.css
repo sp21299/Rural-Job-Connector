@@ -5,32 +5,16 @@ body {
   padding: 0;
   background: #f9f9f9;
 }
-
 /* Navbar */
 .navbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: #28A745;
-  padding: 10px 20px;
+  background: #1E6B4D; /* deep green */
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  height: 200px;
 }
-.logo {
-  color: #fff;
-  font-size: 20px;
-  font-weight: bold;
-}
-.nav-links {
-  list-style: none;
-  display: flex;
-  gap: 15px;
-}
-.nav-links li a {
-  color: #fff;
-  text-decoration: none;
-  font-weight: 500;
-}
-.nav-links li a.active {
-  text-decoration: underline;
+.logo-gradient {
+  color: #FFD700; /* gold accent */
+  font-weight: 700;
+  font-size: 1.8rem;
 }
 
 /* Hero */

@@ -1,147 +1,173 @@
-/* ==========================
-   General Styles
-========================== */
-body {
-    font-family: 'Poppins', sans-serif;
-    background-color: #f8f9fa;
+/* General */
+body, html {
+  font-family: 'Poppins', sans-serif;
+  scroll-behavior: smooth;
+  margin: 0;
+  padding: 0;
+  background: #f4f9f6;
 }
 
-a {
-    text-decoration: none;
-}
-
-h2, h3, h4, h5, h6 {
-    font-weight: 600;
-}
-
-/* ==========================
-   Navbar
-========================== */
+/* Navbar */
 .navbar {
-    padding: 0.8rem 1rem;
-    background-color: #28a745 !important; /* green */
+  background: #1E6B4D; /* deep green */
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+.logo-gradient {
+  color: #FFD700; /* gold accent */
+  font-weight: 700;
+  font-size: 1.8rem;
 }
 
-.nav-link {
-    font-weight: 500;
+/* Hero Section */
+.about-hero {
+  height: 80vh;
+  background: linear-gradient(135deg, #1E6B4D, #28A745, #66BB6A);
+  display: flex;
+  align-items: center;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
 }
 
-.nav-link.active {
-    font-weight: 700;
-    color: #fff !important;
+.hero-content {
+  max-width: 650px;
+  padding-left: 2rem;
+  animation: slideIn 1s ease-out;
 }
 
-/* ==========================
-   Dashboard Hero / Stats
-========================== */
-.dashboard-hero {
-    padding-top: 100px; /* space for fixed navbar */
+.hero-title {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
 }
 
-.stats-card {
-    transition: transform 0.3s, box-shadow 0.3s;
-    cursor: pointer;
+.hero-subtitle {
+  font-size: 1.3rem;
+  margin-bottom: 1.5rem;
+  color: #e0f2f1;
 }
 
-.stats-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+/* Buttons */
+.btn-gradient {
+  background: #FFD700; /* gold button */
+  color: #1E6B4D;
+  font-weight: 600;
+  padding: 0.8rem 2rem;
+  border-radius: 50px;
+  transition: all 0.4s ease;
+}
+.btn-gradient:hover {
+  background: #fff;
+  color: #1E6B4D;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
 }
 
-/* ==========================
-   Profile Completion Bar
-========================== */
-.progress {
-    height: 15px;
-    border-radius: 10px;
-    background-color: #e9ecef;
+/* Mission Section */
+.mission-section h2 {
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #1E6B4D;
+}
+.mission-section p {
+  font-size: 1rem;
+  color: #333;
+  line-height: 1.6;
 }
 
-.progress-bar {
-    font-weight: 600;
-    text-align: center;
+/* Values Section */
+.values-section {
+  background-color: #eaf6f1;
+  padding: 4rem 2rem;
+}
+.value-card {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  transition: all 0.4s ease;
+  text-align: center;
+}
+.value-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+.value-card h4 { color: #1E6B4D; margin-bottom: 1rem; }
+.value-card p { color: #555; line-height: 1.6; }
+
+/* Impact Section */
+.impact-card {
+  background: #fff;
+  border-radius: 50%;
+  width: 140px;
+  height: 140px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-weight: 700;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  transition: transform 0.4s, box-shadow 0.4s;
+}
+.impact-card:hover {
+  transform: scale(1.15) rotate(2deg);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+.counter {
+  font-size: 2rem;
+  color: #28A745;
 }
 
-/* ==========================
-   Quick Actions
-========================== */
-.quick-actions .btn {
-    min-width: 150px;
-    transition: all 0.3s;
+/* CTA Section */
+.cta-section {
+  background: #28A745;
+  color: #fff;
+  text-align: center;
+  padding: 3rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+.cta-section .btn {
+  border-radius: 50px;
+  padding: 0.8rem 2rem;
+  font-weight: 600;
+  background: #FFD700;
+  color: #1E6B4D;
+  transition: all 0.3s;
+}
+.cta-section .btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
 }
 
-.quick-actions .btn:hover {
-    transform: translateY(-3px);
+/* Footer */
+footer {
+  background: #1E6B4D;
+  color: #fff;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+footer a {
+  color: #FFD700;
+  text-decoration: none;
+  transition: 0.3s;
+}
+footer a:hover {
+  color: #fff;
 }
 
-/* ==========================
-   Recommended Jobs
-========================== */
-.job-card {
-    background-color: #ffffff;
-    transition: transform 0.3s, box-shadow 0.3s;
+/* Animations */
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-50px); }
+  to { opacity: 1; transform: translateX(0); }
 }
 
-.job-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-}
-
-.job-card h5 {
-    font-weight: 700;
-}
-
-.job-card .badge {
-    font-size: 0.75rem;
-}
-
-/* Buttons in job cards */
-.job-card .btn {
-    font-size: 0.85rem;
-}
-
-/* ==========================
-   Footer
-========================== */
-.footer {
-    background-color: #28a745;
-    padding: 20px 0;
-}
-
-.footer a {
-    color: #ffffff;
-    transition: color 0.3s;
-}
-
-.footer a:hover {
-    color: #d4edda;
-}
-
-/* ==========================
-   Responsive Design
-========================== */
-@media (max-width: 768px) {
-    .quick-actions .btn {
-        min-width: 120px;
-        font-size: 0.8rem;
-    }
-
-    .dashboard-hero {
-        padding-top: 120px;
-    }
-
-    .stats-card p.display-6 {
-        font-size: 2rem;
-    }
-}
-
-@media (max-width: 576px) {
-    .job-card .d-flex {
-        flex-direction: column;
-        gap: 0.5rem;
-    }
-
-    .job-card a.btn {
-        width: 100%;
-    }
+/* Responsive */
+@media (max-width:768px) {
+  .hero-title { font-size: 2rem; }
+  .hero-subtitle { font-size: 1rem; }
+  .impact-card { width: 120px; height: 120px; }
+  .hero-content { padding-left: 1rem; }
+  .value-card { padding: 1.5rem; }
 }

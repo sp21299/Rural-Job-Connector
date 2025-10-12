@@ -1,116 +1,112 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Home - Rural Job Connector</title>
-  <!-- Bootstrap -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!-- Icons -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
-
-  <style>
-    body {
-      background-color: #f8f9fa;
-    }
-    .sidebar {
-      min-height: 100vh;
-      background: #0d6efd;
-      color: white;
-    }
-    .sidebar a {
-      color: white;
-      text-decoration: none;
-      display: block;
-      padding: 12px;
-    }
-    .sidebar a:hover {
-      background: #0b5ed7;
-    }
-    .card {
-      border-radius: 12px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-    }
-  </style>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      AOS.init({ duration: 800, once: true });
+    });
+  </script>
 </head>
-<body>
-  <div class="container-fluid">
-    <div class="row">
-      <!-- Sidebar -->
-      <div class="col-md-3 col-lg-2 sidebar p-3">
-        <h3 class="mb-4">Rural Job</h3>
-        <a href="#"><i class="bi bi-house-door"></i> Dashboard</a>
-        <a href="#"><i class="bi bi-briefcase"></i> Find Jobs</a>
-        <a href="#"><i class="bi bi-building"></i> Employers</a>
-        <a href="#"><i class="bi bi-person"></i> Profile</a>
-        <a href="#"><i class="bi bi-box-arrow-right"></i> Logout</a>
+<body class="font-poppins bg-gray-50">
+
+  <!-- Navbar -->
+  <nav class="bg-green-800 text-white fixed w-full z-50 shadow-md h-16">
+    <div class="max-w-7xl mx-auto px-4 flex justify-between items-center h-full">
+      <a href="/home" class="text-xl font-bold flex items-center gap-2">🌾 Rural Job Connector</a>
+      <div class="hidden md:flex space-x-6 items-center">
+        <a href="/home" class="hover:text-green-300 transition">Home</a>
+        <a href="/myJobs" class="hover:text-green-300 transition">Jobs</a>
+        <a href="/notification" class="hover:text-green-300 transition">Notifications</a>
+        <a href="/worker/profile" class="hover:text-green-300 transition">Profile</a>
+        <a href="/contact" class="hover:text-green-300 transition">Contact</a>
+        <a href="/logout" class="border border-white px-4 py-1 rounded-md hover:bg-white hover:text-green-800 transition">Logout</a>
       </div>
-
-      <!-- Main Content -->
-      <div class="col-md-9 col-lg-10 p-4">
-        <!-- Navbar -->
-        <nav class="navbar navbar-expand-lg navbar-light bg-light rounded shadow-sm mb-4">
-          <div class="container-fluid">
-            <span class="navbar-brand">Welcome, <span th:text="${user.name}">User</span></span>
-            <div>
-              <a href="#" class="btn btn-outline-primary btn-sm"><i class="bi bi-bell"></i> Notifications</a>
-            </div>
-          </div>
-        </nav>
-
-        <!-- Dashboard Cards -->
-        <div class="row g-4">
-          <div class="col-md-4">
-            <div class="card p-3 text-center">
-              <i class="bi bi-search fs-1 text-primary"></i>
-              <h5 class="mt-2">Search Jobs</h5>
-              <p>Find jobs that match your skills.</p>
-              <a href="#" class="btn btn-primary btn-sm">Explore</a>
-            </div>
-          </div>
-
-          <div class="col-md-4">
-            <div class="card p-3 text-center">
-              <i class="bi bi-people fs-1 text-success"></i>
-              <h5 class="mt-2">Employers</h5>
-              <p>Connect with verified employers.</p>
-              <a href="#" class="btn btn-success btn-sm">View</a>
-            </div>
-          </div>
-
-          <div class="col-md-4">
-            <div class="card p-3 text-center">
-              <i class="bi bi-person-circle fs-1 text-warning"></i>
-              <h5 class="mt-2">My Profile</h5>
-              <p>Update your skills & details.</p>
-              <a href="#" class="btn btn-warning btn-sm">Edit</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Extra Section -->
-        <div class="mt-5">
-          <h4>Latest Job Listings</h4>
-          <ul class="list-group">
-            <li class="list-group-item d-flex justify-content-between align-items-center">
-              Farm Worker - Pune
-              <span class="badge bg-primary rounded-pill">Apply</span>
-            </li>
-            <li class="list-group-item d-flex justify-content-between align-items-center">
-              Carpenter - Nashik
-              <span class="badge bg-primary rounded-pill">Apply</span>
-            </li>
-            <li class="list-group-item d-flex justify-content-between align-items-center">
-              Construction Helper - Nagpur
-              <span class="badge bg-primary rounded-pill">Apply</span>
-            </li>
-          </ul>
-        </div>
-      </div>
+      <button class="md:hidden text-white text-2xl"><i class="bi bi-list"></i></button>
     </div>
+  </nav>
+
+  <div class="pt-16">
+
+    <!-- Hero Section -->
+    <section class="relative bg-green-700 text-white">
+      <div class="max-w-7xl mx-auto px-6 py-20 text-center">
+        <h1 class="text-4xl md:text-5xl font-bold mb-4" data-aos="fade-up">Welcome Back, <span class="text-yellow-300">[User Name]</span>!</h1>
+        <p class="text-lg md:text-xl mb-6" data-aos="fade-up" data-aos-delay="100">Explore jobs, manage applications, and grow your skills.</p>
+        <a href="/jobs" class="inline-block bg-white text-green-800 font-bold px-6 py-3 rounded-lg shadow hover:scale-105 transform transition" data-aos="fade-up" data-aos-delay="200">Browse Jobs</a>
+      </div>
+      <!-- Subtle curved bottom -->
+      <svg class="absolute bottom-0 w-full" viewBox="0 0 1440 120" xmlns="http://www.w3.org/2000/svg">
+        <path fill="#f3f4f6" d="M0,0 C720,120 720,120 1440,0 L1440,120 L0,120 Z"></path>
+      </svg>
+    </section>
+
+    <!-- Quick Actions Cards -->
+    <section class="max-w-7xl mx-auto px-6 py-16">
+      <h2 class="text-3xl font-bold text-center text-green-800 mb-12" data-aos="fade-down">Quick Actions</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transform hover:-translate-y-1 transition" data-aos="fade-up">
+          <i class="bi bi-briefcase-fill text-green-600 text-4xl mb-4"></i>
+          <h3 class="font-bold text-lg mb-2">My Jobs</h3>
+          <p class="text-gray-600 mb-4">View and manage your saved or applied jobs.</p>
+          <a href="/my-jobs" class="inline-block bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 transition">Go</a>
+        </div>
+        <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transform hover:-translate-y-1 transition" data-aos="fade-up" data-aos-delay="100">
+          <i class="bi bi-person-lines-fill text-green-600 text-4xl mb-4"></i>
+          <h3 class="font-bold text-lg mb-2">Profile</h3>
+          <p class="text-gray-600 mb-4">Update your details and skills for better opportunities.</p>
+          <a href="/profile" class="inline-block bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 transition">Go</a>
+        </div>
+        <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transform hover:-translate-y-1 transition" data-aos="fade-up" data-aos-delay="200">
+          <i class="bi bi-bar-chart-line text-green-600 text-4xl mb-4"></i>
+          <h3 class="font-bold text-lg mb-2">Applications</h3>
+          <p class="text-gray-600 mb-4">Track the status of your submitted applications.</p>
+          <a href="/applications" class="inline-block bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 transition">Go</a>
+        </div>
+        <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transform hover:-translate-y-1 transition" data-aos="fade-up" data-aos-delay="300">
+          <i class="bi bi-people-fill text-green-600 text-4xl mb-4"></i>
+          <h3 class="font-bold text-lg mb-2">Community</h3>
+          <p class="text-gray-600 mb-4">Connect with local workers and businesses.</p>
+          <a href="/community" class="inline-block bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 transition">Go</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="bg-gray-100 py-16">
+      <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+        <div class="bg-white p-6 rounded-xl shadow transform hover:-translate-y-1 transition" data-aos="zoom-in">
+          <h3 class="text-3xl font-bold text-green-600 mb-2">500</h3>
+          <p class="text-gray-600">Jobs Posted</p>
+        </div>
+        <div class="bg-white p-6 rounded-xl shadow transform hover:-translate-y-1 transition" data-aos="zoom-in" data-aos-delay="100">
+          <h3 class="text-3xl font-bold text-green-600 mb-2">1200</h3>
+          <p class="text-gray-600">Workers Connected</p>
+        </div>
+        <div class="bg-white p-6 rounded-xl shadow transform hover:-translate-y-1 transition" data-aos="zoom-in" data-aos-delay="200">
+          <h3 class="text-3xl font-bold text-green-600 mb-2">300</h3>
+          <p class="text-gray-600">Businesses Served</p>
+        </div>
+        <div class="bg-white p-6 rounded-xl shadow transform hover:-translate-y-1 transition" data-aos="zoom-in" data-aos-delay="300">
+          <h3 class="text-3xl font-bold text-green-600 mb-2">95%</h3>
+          <p class="text-gray-600">Satisfaction</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-green-800 text-white py-6 mt-10 text-center">
+      <p>&copy; 2025 Rural Job Connector. All rights reserved.</p>
+    </footer>
+
   </div>
 
-  <!-- Bootstrap JS -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

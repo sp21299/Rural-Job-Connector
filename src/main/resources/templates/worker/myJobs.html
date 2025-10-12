@@ -3,58 +3,142 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Jobs - Rural Job Connector</title>
-  <link rel="stylesheet" href="myJobs.css">
+  <title>Jobs - Rural Job Connector</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      AOS.init({ duration: 800, once: true });
+    });
+  </script>
 </head>
-<body>
-  <!-- Navbar -->
-  <nav class="navbar">
-    <div class="logo">Rural Job Connector</div>
-    <ul class="nav-links">
-      <li><a href="/home">Dashboard</a></li>
-      <li><a href="/myJobs" class="active">My Jobs</a></li>
-      <li><a href="/notification">Notifications</a></li>
-      <li><a href="/profile">Profile</a></li>
-      <li><a href="/index">Logout</a></li>
-    </ul>
-  </nav>
+<body class="font-poppins bg-gray-50">
+
+<!-- Navbar -->
+<nav class="bg-green-800 text-white fixed top-0 w-full z-50 shadow-md h-16">
+  <div class="max-w-7xl mx-auto px-4 flex justify-between items-center h-full">
+    <a href="/worker/home" class="text-xl font-bold flex items-center gap-2">🌾 Rural Job Connector</a>
+    <div class="hidden md:flex space-x-6 items-center">
+      <a href="/worker/home" class="hover:text-green-300 transition">Home</a>
+      <a href="/myJobs" class="hover:text-green-300 transition">Jobs</a>
+      <a href="/notification" class="hover:text-green-300 transition">Notifications</a>
+      <a href="/worker/profile" class="hover:text-green-300 transition">Profile</a>
+      <a href="/contact" class="hover:text-green-300 transition">Contact</a>
+      <a href="/logout" class="border border-white px-4 py-1 rounded-md hover:bg-white hover:text-green-800 transition">Logout</a>
+    </div>
+    <button class="md:hidden text-white text-2xl"><i class="bi bi-list"></i></button>
+  </div>
+</nav>
+
+<div class="pt-20 max-w-7xl mx-auto px-4">
 
   <!-- Hero Section -->
-  <header class="hero">
-    <h1>My Jobs</h1>
-    <p>Track all your accepted and completed jobs here.</p>
+  <header class="bg-green-100 rounded-xl text-center py-12 mb-6 shadow-md" data-aos="fade-down">
+    <h1 class="text-3xl font-bold text-green-800 mb-2">Jobs Dashboard</h1>
+    <p class="text-green-700">Find jobs and manage your applications efficiently</p>
   </header>
 
-  <!-- Jobs Section -->
-  <section class="jobs-container">
-    <div class="job-card ongoing">
-      <h2>Carpenter Work - Fix Door</h2>
-      <p><strong>Employer:</strong> Shyam Co.</p>
-      <p><strong>Location:</strong> Nashik</p>
-      <p><strong>Status:</strong> Ongoing</p>
-      <button class="btn-complete">Mark as Completed</button>
+  <!-- Tabs -->
+  <div>
+    <div class="flex border-b mb-4">
+      <button id="availableBtn" class="py-2 px-6 border-b-2 border-green-600 font-semibold text-green-800 focus:outline-none">Available Jobs</button>
+      <button id="appliedBtn" class="py-2 px-6 border-b-2 border-transparent font-semibold text-gray-600 hover:text-green-800 focus:outline-none">My Applications</button>
     </div>
 
-    <div class="job-card completed">
-      <h2>Plumbing Work - Pipe Leakage</h2>
-      <p><strong>Employer:</strong> Rahul Enterprises</p>
-      <p><strong>Location:</strong> Pune</p>
-      <p><strong>Status:</strong> Completed ✅</p>
-      <button class="btn-feedback">Leave Feedback</button>
+    <!-- Available Jobs -->
+    <div id="availableJobs">
+      <div class="mb-4">
+        <input type="text" id="searchJobs" placeholder="Search jobs..." class="w-full px-4 py-2 rounded-full border border-gray-300 focus:ring-2 focus:ring-green-400 focus:outline-none">
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="bg-white rounded-xl shadow-lg p-6 transform hover:-translate-y-2 hover:shadow-2xl transition duration-300" data-aos="fade-up">
+          <span class="absolute top-4 right-4 inline-block bg-green-500 text-white text-xs px-2 py-1 rounded-full animate-pulse">Open</span>
+          <h5 class="text-green-700 font-bold mb-2">Carpenter Work - Fix Door</h5>
+          <p class="text-gray-600 mb-1"><strong>Employer:</strong> Shyam Co.</p>
+          <p class="text-gray-600 mb-3"><strong>Location:</strong> Nashik</p>
+          <button class="bg-green-600 text-white px-4 py-2 rounded-full hover:bg-green-700 transition">Apply</button>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-lg p-6 transform hover:-translate-y-2 hover:shadow-2xl transition duration-300" data-aos="fade-up" data-aos-delay="100">
+          <span class="absolute top-4 right-4 inline-block bg-green-500 text-white text-xs px-2 py-1 rounded-full animate-pulse">Open</span>
+          <h5 class="text-green-700 font-bold mb-2">Plumbing Work - Pipe Leakage</h5>
+          <p class="text-gray-600 mb-1"><strong>Employer:</strong> Rahul Enterprises</p>
+          <p class="text-gray-600 mb-3"><strong>Location:</strong> Pune</p>
+          <button class="bg-green-600 text-white px-4 py-2 rounded-full hover:bg-green-700 transition">Apply</button>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-lg p-6 transform hover:-translate-y-2 hover:shadow-2xl transition duration-300" data-aos="fade-up" data-aos-delay="200">
+          <span class="absolute top-4 right-4 inline-block bg-green-500 text-white text-xs px-2 py-1 rounded-full animate-pulse">Open</span>
+          <h5 class="text-green-700 font-bold mb-2">Farm Helper Needed</h5>
+          <p class="text-gray-600 mb-1"><strong>Employer:</strong> Local Farmer</p>
+          <p class="text-gray-600 mb-3"><strong>Location:</strong> Satara</p>
+          <button class="bg-green-600 text-white px-4 py-2 rounded-full hover:bg-green-700 transition">Apply</button>
+        </div>
+      </div>
     </div>
 
-    <div class="job-card ongoing">
-      <h2>Farm Helper Needed</h2>
-      <p><strong>Employer:</strong> Local Farmer</p>
-      <p><strong>Location:</strong> Satara</p>
-      <p><strong>Status:</strong> Ongoing</p>
-      <button class="btn-complete">Mark as Completed</button>
-    </div>
-  </section>
+    <!-- My Applications -->
+    <div id="myApplications" class="hidden">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="bg-white rounded-xl shadow-lg p-6 transform hover:-translate-y-2 hover:shadow-2xl transition duration-300" data-aos="fade-up">
+          <span class="absolute top-4 right-4 inline-block bg-yellow-400 text-gray-800 text-xs px-2 py-1 rounded-full animate-pulse">Pending</span>
+          <h5 class="text-green-700 font-bold mb-2">Electrician Work - Wiring</h5>
+          <p class="text-gray-600 mb-1"><strong>Employer:</strong> Akash Electricals</p>
+        </div>
 
-  <!-- Footer -->
-  <footer>
-    <p>&copy; 2025 Rural Job Connector. All rights reserved.</p>
-  </footer>
+        <div class="bg-white rounded-xl shadow-lg p-6 transform hover:-translate-y-2 hover:shadow-2xl transition duration-300" data-aos="fade-up" data-aos-delay="100">
+          <span class="absolute top-4 right-4 inline-block bg-green-500 text-white text-xs px-2 py-1 rounded-full animate-pulse">Accepted ✅</span>
+          <h5 class="text-green-700 font-bold mb-2">Field Worker - Farm Harvest</h5>
+          <p class="text-gray-600 mb-1"><strong>Employer:</strong> Local Farmer</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="bg-green-800 text-white py-6 mt-10 text-center">
+  &copy; 2025 Rural Job Connector. All rights reserved.
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Tab toggling
+  const availableBtn = document.getElementById('availableBtn');
+  const appliedBtn = document.getElementById('appliedBtn');
+  const availableJobs = document.getElementById('availableJobs');
+  const myApplications = document.getElementById('myApplications');
+
+  availableBtn.addEventListener('click', () => {
+    availableBtn.classList.add('border-green-600', 'text-green-800');
+    appliedBtn.classList.remove('border-green-600', 'text-green-800');
+    appliedBtn.classList.add('border-transparent', 'text-gray-600');
+    availableJobs.classList.remove('hidden');
+    myApplications.classList.add('hidden');
+  });
+
+  appliedBtn.addEventListener('click', () => {
+    appliedBtn.classList.add('border-green-600', 'text-green-800');
+    availableBtn.classList.remove('border-green-600', 'text-green-800');
+    availableBtn.classList.add('border-transparent', 'text-gray-600');
+    availableJobs.classList.add('hidden');
+    myApplications.classList.remove('hidden');
+  });
+
+  // Search functionality
+  const searchInput = document.getElementById('searchJobs');
+  searchInput.addEventListener('keyup', function() {
+    const filter = searchInput.value.toLowerCase();
+    const jobCards = document.querySelectorAll('#availableJobs .job-card');
+    jobCards.forEach(card => {
+      const text = card.innerText.toLowerCase();
+      card.style.display = text.includes(filter) ? '' : 'none';
+    });
+  });
+</script>
+
 </body>
 </html>

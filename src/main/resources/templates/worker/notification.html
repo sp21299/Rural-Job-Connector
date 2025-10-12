@@ -4,57 +4,88 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Notifications - Rural Job Connector</title>
-  <link rel="stylesheet" href="notification.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      AOS.init({ duration: 800, once: true });
+    });
+  </script>
+
+  <style>
+    /* Pulse animation for new notifications */
+    @keyframes pulse-new {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+    .pulse-new {
+      animation: pulse-new 1.5s infinite;
+    }
+  </style>
 </head>
-<body>
-  <!-- Navbar -->
-  <nav class="navbar">
-    <div class="logo">Rural Job Connector</div>
-    <ul class="nav-links">
-      <li><a href="/home">Dashboard</a></li>
-      <li><a href="/myJobs">My Jobs</a></li>
-      <li><a href="/notification" class="active">Notifications</a></li>
-      <li><a href="/profile">Profile</a></li>
-      <li><a href="/index">Logout</a></li>
-    </ul>
-  </nav>
+<body class="font-poppins bg-gray-50">
+
+<!-- Navbar -->
+<nav class="bg-green-800 text-white fixed top-0 w-full z-50 shadow-md h-16">
+  <div class="max-w-7xl mx-auto px-4 flex justify-between items-center h-full">
+    <a href="/worker/home" class="text-xl font-bold flex items-center gap-2">🌾 Rural Job Connector</a>
+    <div class="hidden md:flex space-x-6 items-center">
+      <a href="/worker/home" class="hover:text-green-300 transition">Home</a>
+      <a href="/myJobs" class="hover:text-green-300 transition">Jobs</a>
+      <a href="/notification" class="text-yellow-300 font-semibold transition">Notifications</a>
+      <a href="/worker/profile" class="hover:text-green-300 transition">Profile</a>
+      <a href="/contact" class="hover:text-green-300 transition">Contact</a>
+      <a href="/logout" class="border border-white px-4 py-1 rounded-md hover:bg-white hover:text-green-800 transition">Logout</a>
+    </div>
+    <button class="md:hidden text-white text-2xl"><i class="bi bi-list"></i></button>
+  </div>
+</nav>
+
+<div class="pt-20 max-w-5xl mx-auto px-4">
 
   <!-- Hero Section -->
-  <header class="hero">
-    <h1>Notifications</h1>
-    <p>Stay updated with your job activities.</p>
+  <header class="bg-green-100 rounded-xl text-center py-12 mb-8 shadow-md" data-aos="fade-down">
+    <h1 class="text-3xl font-bold text-green-800 mb-2">Notifications</h1>
+    <p class="text-green-700">Stay updated with your job activities.</p>
   </header>
 
   <!-- Notifications List -->
-  <section class="notifications-container">
-    <div class="notification new">
-      <h3>Job Accepted ✅</h3>
-      <p>Your application for <strong>Farm Helper Job</strong> has been accepted by <em>Shyam Co.</em></p>
-      <span class="time">2 hours ago</span>
+  <section class="space-y-6">
+    <div class="bg-white rounded-xl p-6 shadow-lg border-l-4 border-green-500 hover:shadow-2xl transform hover:-translate-y-1 transition duration-300 pulse-new" data-aos="fade-up">
+      <h3 class="text-green-700 font-bold text-lg mb-1">Job Accepted ✅</h3>
+      <p class="text-gray-600 mb-2">Your application for <strong>Farm Helper Job</strong> has been accepted by <em>Shyam Co.</em></p>
+      <span class="text-gray-400 text-sm">2 hours ago</span>
     </div>
 
-    <div class="notification info">
-      <h3>Job Completed 🎉</h3>
-      <p>You successfully completed <strong>Carpenter Work - Door Repair</strong>.</p>
-      <span class="time">1 day ago</span>
+    <div class="bg-white rounded-xl p-6 shadow-lg border-l-4 border-blue-400 hover:shadow-2xl transform hover:-translate-y-1 transition duration-300" data-aos="fade-up" data-aos-delay="100">
+      <h3 class="text-blue-700 font-bold text-lg mb-1">Job Completed 🎉</h3>
+      <p class="text-gray-600 mb-2">You successfully completed <strong>Carpenter Work - Door Repair</strong>.</p>
+      <span class="text-gray-400 text-sm">1 day ago</span>
     </div>
 
-    <div class="notification alert">
-      <h3>Application Rejected ❌</h3>
-      <p>Your application for <strong>Electrician Job</strong> was declined by <em>Rahul Enterprises</em>.</p>
-      <span class="time">2 days ago</span>
+    <div class="bg-white rounded-xl p-6 shadow-lg border-l-4 border-red-500 hover:shadow-2xl transform hover:-translate-y-1 transition duration-300" data-aos="fade-up" data-aos-delay="200">
+      <h3 class="text-red-700 font-bold text-lg mb-1">Application Rejected ❌</h3>
+      <p class="text-gray-600 mb-2">Your application for <strong>Electrician Job</strong> was declined by <em>Rahul Enterprises</em>.</p>
+      <span class="text-gray-400 text-sm">2 days ago</span>
     </div>
 
-    <div class="notification info">
-      <h3>Payment Update 💰</h3>
-      <p>Payment of <strong>₹1500</strong> has been released for your last job.</p>
-      <span class="time">3 days ago</span>
+    <div class="bg-white rounded-xl p-6 shadow-lg border-l-4 border-yellow-400 hover:shadow-2xl transform hover:-translate-y-1 transition duration-300" data-aos="fade-up" data-aos-delay="300">
+      <h3 class="text-yellow-700 font-bold text-lg mb-1">Payment Update 💰</h3>
+      <p class="text-gray-600 mb-2">Payment of <strong>₹1500</strong> has been released for your last job.</p>
+      <span class="text-gray-400 text-sm">3 days ago</span>
     </div>
   </section>
 
-  <!-- Footer -->
-  <footer>
-    <p>&copy; 2025 Rural Job Connector. All rights reserved.</p>
-  </footer>
+</div> <!-- closes the max-width container -->
+
+<!-- Footer full width -->
+<footer class="w-full bg-green-800 text-white py-6 text-center">
+  &copy; 2025 Rural Job Connector. All rights reserved.
+</footer>
+
+
 </body>
 </html>

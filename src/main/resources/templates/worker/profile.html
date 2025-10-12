@@ -1,89 +1,88 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Profile - Rural Job Connector</title>
-  <link rel="stylesheet" href="profile.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Worker Profile - Rural Job Connector</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      AOS.init({ duration: 1000, once: true });
+    });
+  </script>
 </head>
-<body>
-  <!-- Navbar -->
-  <nav class="navbar">
-    <div class="logo">Rural Job Connector</div>
-    <ul class="nav-links">
-      <li><a href="/home">Dashboard</a></li>
-      <li><a href="/myJobs">My Jobs</a></li>
-      <li><a href="/notification">Notifications</a></li>
-      <li><a href="/profile" class="active">Profile</a></li>
-      <li><a href="/index">Logout</a></li>
+<body class="bg-gray-50 font-poppins">
+
+<!-- Navbar -->
+<nav class="bg-green-800 text-white shadow-md fixed w-full z-50">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+    <div class="text-xl font-bold flex items-center gap-2">🌾 Rural Job Connector</div>
+    <ul class="hidden md:flex space-x-6 items-center">
+      <li><a th:href="@{/worker/home}" class="hover:text-green-300 transition">Home</a></li>
+      <li><a th:href="@{/worker/myJobs}" class="hover:text-green-300 transition">Jobs</a></li>
+      <li><a th:href="@{/worker/profile}" class="text-yellow-300 font-semibold transition">Profile</a></li>
+      <li><a th:href="@{/logout}" class="border border-white px-4 py-1 rounded-md hover:bg-white hover:text-green-800 transition">Logout</a></li>
     </ul>
-  </nav>
+    <button class="md:hidden text-white text-2xl"><i class="bi bi-list"></i></button>
+  </div>
+</nav>
 
-  <!-- Hero Section -->
-  <header class="hero">
-    <h1>My Profile</h1>
-    <p>Manage and update your personal details.</p>
-  </header>
+<div class="pt-24 max-w-4xl mx-auto px-6">
 
-  <!-- Profile Section -->
-  <section class="profile-container">
-    <!-- Profile Card -->
-    <div class="profile-card">
-      <img src="https://via.placeholder.com/120" alt="Profile Picture" class="profile-pic">
-      <h2>Ram Kumar</h2>
-      <p><strong>Role:</strong> Worker</p>
-      <p><strong>Location:</strong> Pune, Maharashtra</p>
-      <p><strong>Contact:</strong> +91 9876543210</p>
-      <p><strong>Rating:</strong> ⭐⭐⭐⭐☆ (4.0)</p>
+  <!-- Profile Card -->
+  <section class="bg-white rounded-2xl shadow-lg p-8 mb-12" data-aos="fade-up">
+    <!-- Header -->
+    <div class="flex flex-col md:flex-row items-center md:items-start gap-6 md:gap-10 mb-8" data-aos="fade-right">
+      <img th:src="@{/images/profile.png}" alt="Profile Picture" class="w-32 h-32 md:w-40 md:h-40 rounded-full border-4 border-green-600 object-cover shadow-md">
+      <div>
+        <h2 class="text-2xl md:text-3xl font-bold text-green-800" th:text="${user.name}">Name</h2>
+        <p class="text-green-600 mt-1" th:text="${user.role}">Worker</p>
+      </div>
     </div>
 
-    <!-- Details Card -->
-    <div class="details-card">
-      <h3>Skills & Experience</h3>
-      <ul>
-        <li>Carpentry – 3 years</li>
-        <li>Plumbing – 2 years</li>
-        <li>Painting – 1 year</li>
-      </ul>
+    <!-- Info Section -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+      <div class="flex justify-between bg-green-50 rounded-xl p-4 shadow-sm hover:shadow-md transition transform hover:-translate-y-1" data-aos="fade-up" data-aos-delay="50">
+        <span class="font-semibold">👤 UserName :</span>
+        <span th:text="${user.email}">Email</span>
+      </div>
+      <div class="flex justify-between bg-green-50 rounded-xl p-4 shadow-sm hover:shadow-md transition transform hover:-translate-y-1" data-aos="fade-up" data-aos-delay="100">
+        <span class="font-semibold">📧 Email :</span>
+        <span th:text="${user.email}">Email</span>
+      </div>
+      <div class="flex justify-between bg-green-50 rounded-xl p-4 shadow-sm hover:shadow-md transition transform hover:-translate-y-1" data-aos="fade-up" data-aos-delay="150">
+        <span class="font-semibold">📱 Phone :</span>
+        <span th:text="${user.phone}">Phone</span>
+      </div>
+      <div class="flex justify-between bg-green-50 rounded-xl p-4 shadow-sm hover:shadow-md transition transform hover:-translate-y-1" data-aos="fade-up" data-aos-delay="200">
+        <span class="font-semibold">🏠 Address :</span>
+        <span th:text="${user.location}">Address</span>
+      </div>
+      <div class="flex justify-between bg-green-50 rounded-xl p-4 shadow-sm hover:shadow-md transition transform hover:-translate-y-1" data-aos="fade-up" data-aos-delay="250">
+        <span class="font-semibold">🎯 Skills :</span>
+        <span th:text="${user.skills}">Skills</span>
+      </div>
+      <div class="flex justify-between bg-green-50 rounded-xl p-4 shadow-sm hover:shadow-md transition transform hover:-translate-y-1" data-aos="fade-up" data-aos-delay="300">
+        <span class="font-semibold">⏳ Experience :</span>
+        <span th:text="${user.experience}">Experience</span>
+      </div>
+    </div>
 
-      <h3>Job History</h3>
-      <table class="job-history">
-        <thead>
-          <tr>
-            <th>Job Title</th>
-            <th>Status</th>
-            <th>Employer</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Door Repair (Carpenter)</td>
-            <td>Completed ✅</td>
-            <td>Shyam Co.</td>
-          </tr>
-          <tr>
-            <td>Pipe Leakage Fix</td>
-            <td>Completed ✅</td>
-            <td>Rahul Enterprises</td>
-          </tr>
-          <tr>
-            <td>Farm Helper</td>
-            <td>Ongoing</td>
-            <td>Local Farmer</td>
-          </tr>
-        </tbody>
-      </table>
+    <!-- Action Buttons -->
+    <div class="flex flex-col md:flex-row gap-4 justify-center md:justify-start" data-aos="fade-up" data-aos-delay="350">
+      <a class="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-xl font-semibold transition transform hover:-translate-y-1" th:href="@{/editProfile}">✏️ Edit Profile</a>
+      <a class="bg-gray-200 hover:bg-gray-300 text-gray-800 px-6 py-2 rounded-xl font-semibold transition transform hover:-translate-y-1" th:href="@{/worker/home}">🏠 Back to Home</a>
     </div>
   </section>
+</div>
 
-  <!-- Edit Button -->
-  <div class="edit-section">
-    <button class="btn-edit">Edit Profile</button>
-  </div>
+<!-- Footer -->
+<footer class="w-full bg-green-800 text-white py-6 text-center mt-12">
+  © 2025 Rural Job Connector | Empowering Rural Workforce
+</footer>
 
-  <!-- Footer -->
-  <footer>
-    <p>&copy; 2025 Rural Job Connector. All rights reserved.</p>
-  </footer>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 </body>
 </html>

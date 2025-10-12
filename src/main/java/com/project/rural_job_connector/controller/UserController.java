@@ -20,13 +20,13 @@ public class UserController {
     @Autowired
     private UserService userService;
 
-    @GetMapping("/dashboard")
-    public String userDashboard(HttpSession session) {
-        if(session.getAttribute("email") == null) {
-            return "redirect:/login";
-        }
-        return "redirect:/worker/home";
-    }
+    // @GetMapping("/dashboard")
+    // public String userDashboard(HttpSession session) {
+    //     if(session.getAttribute("email") == null) {
+    //         return "redirect:/login";
+    //     }
+    //     return "redirect:/worker/home";
+    // }
     @PostMapping("/register")
     public String registerUser(@ModelAttribute UserDto userDto) {
         userService.registerUser(userDto);

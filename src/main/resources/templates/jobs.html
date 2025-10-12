@@ -4,125 +4,146 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Jobs - Rural Job Connector</title>
-  <!-- Bootstrap -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!-- Icons -->
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- AOS (Animate On Scroll) -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+  <!-- Bootstrap Icons -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
   <!-- Google Font -->
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-  <!-- Custom CSS -->
-  <link rel="stylesheet" href="jobs.css">
+
+  <style>
+    body { font-family: 'Poppins', sans-serif; }
+  </style>
 </head>
-<body>
+<body class="bg-gray-50 text-gray-800">
 
   <!-- Navbar -->
-  <nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow-sm">
-    <div class="container">
-      <a class="navbar-brand fw-bold" href="#">🌿 Rural Job Connector</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav ms-auto align-items-lg-center">
-           <li class="nav-item"><a class="nav-link " href="/index">Home</a></li>
-          <li class="nav-item"><a class="nav-link active" href="/jobs">Jobs</a></li>
-          <li class="nav-item"><a class="nav-link" href="/about">About</a></li>
-          <li class="nav-item"><a class="nav-link" href="/contact">Contact</a></li>
-        </ul>
-        <div class="ms-lg-3">
-          <a href="#" class="btn btn-outline-light me-2">Login</a>
-          <a href="#" class="btn btn-light text-success fw-bold">Register</a>
+  <nav class="bg-green-700 text-white shadow-md fixed w-full z-10" data-aos="fade-down">
+    <div class="max-w-7xl mx-auto px-4 flex justify-between items-center py-3">
+      <a href="#" class="text-xl font-bold flex items-center gap-2">🌿 Rural Job Connector</a>
+      <div class="hidden md:flex space-x-6 items-center">
+        <a href="/index" class="hover:text-green-300">Home</a>
+        <a href="/jobs" class="text-yellow-300 font-semibold">Jobs</a>
+        <a href="/about" class="hover:text-green-300">About</a>
+        <a href="/contact" class="hover:text-green-300">Contact</a>
+        <div class="space-x-3 ml-4">
+          <a href="#" class="border border-white px-4 py-1 rounded-md hover:bg-white hover:text-green-700 transition">Login</a>
+          <a href="#" class="bg-white text-green-700 font-semibold px-4 py-1 rounded-md hover:bg-green-100 transition">Register</a>
         </div>
       </div>
+      <button class="md:hidden text-white text-2xl"><i class="bi bi-list"></i></button>
     </div>
   </nav>
 
   <!-- Jobs Section -->
-  <section class="jobs py-5">
-    <div class="container">
-      <h2 class="text-center fw-bold mb-5">Available Jobs</h2>
-      
+  <section class="py-24">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-3xl font-bold mb-12 text-center text-green-700" data-aos="fade-up">Available Jobs</h2>
+
       <!-- Search + Filter -->
-      <div class="row mb-4">
-        <div class="col-md-8">
-          <input type="text" class="form-control" placeholder="Search jobs...">
-        </div>
-        <div class="col-md-4">
-          <select class="form-select">
-            <option selected>Filter by Category</option>
-            <option>Construction</option>
-            <option>Agriculture</option>
-            <option>Handicrafts</option>
-            <option>Services</option>
-          </select>
-        </div>
+      <div class="flex flex-col md:flex-row gap-4 mb-12" data-aos="fade-up" data-aos-delay="100">
+        <input type="text" class="flex-1 p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-600" placeholder="Search jobs...">
+        <select class="p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-600">
+          <option selected>Filter by Category</option>
+          <option>Construction</option>
+          <option>Agriculture</option>
+          <option>Handicrafts</option>
+          <option>Services</option>
+        </select>
       </div>
 
       <!-- Job Cards -->
-      <div class="row g-4">
-        <div class="col-md-4">
-          <div class="job-card">
-            <h5>Farm Helper</h5>
-            <p><i class="bi bi-geo-alt"></i> Nashik, Maharashtra</p>
-            <p>Assist in harvesting and irrigation work. Part-time available.</p>
-            <button class="btn btn-apply">Apply Now</button>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Job Card 1 -->
+        <div class="bg-white rounded-3xl shadow-lg p-6 hover:scale-105 transform transition duration-300" data-aos="fade-up" data-aos-delay="100">
+          <div class="flex items-center gap-4 mb-4">
+            <i class="bi bi-briefcase-fill text-green-600 text-3xl"></i>
+            <h5 class="text-xl font-bold">Farm Helper</h5>
           </div>
+          <p class="flex items-center gap-2 text-gray-500 mb-3"><i class="bi bi-geo-alt"></i> Nashik, Maharashtra</p>
+          <p class="text-gray-700 mb-4">Assist in harvesting and irrigation work. Part-time available.</p>
+          <button class="bg-green-600 text-white px-5 py-2 rounded-xl font-semibold hover:bg-green-700 transition transform hover:scale-105">Apply Now</button>
         </div>
 
-        <div class="col-md-4">
-          <div class="job-card">
-            <h5>Construction Worker</h5>
-            <p><i class="bi bi-geo-alt"></i> Pune, Maharashtra</p>
-            <p>Looking for skilled laborers for house construction projects.</p>
-            <button class="btn btn-apply">Apply Now</button>
+        <!-- Job Card 2 -->
+        <div class="bg-white rounded-3xl shadow-lg p-6 hover:scale-105 transform transition duration-300" data-aos="fade-up" data-aos-delay="200">
+          <div class="flex items-center gap-4 mb-4">
+            <i class="bi bi-tools text-green-600 text-3xl"></i>
+            <h5 class="text-xl font-bold">Construction Worker</h5>
           </div>
+          <p class="flex items-center gap-2 text-gray-500 mb-3"><i class="bi bi-geo-alt"></i> Pune, Maharashtra</p>
+          <p class="text-gray-700 mb-4">Looking for skilled laborers for house construction projects.</p>
+          <button class="bg-green-600 text-white px-5 py-2 rounded-xl font-semibold hover:bg-green-700 transition transform hover:scale-105">Apply Now</button>
         </div>
 
-        <div class="col-md-4">
-          <div class="job-card">
-            <h5>Handicraft Artisan</h5>
-            <p><i class="bi bi-geo-alt"></i> Jaipur, Rajasthan</p>
-            <p>Work on traditional crafts with local artisans. Flexible hours.</p>
-            <button class="btn btn-apply">Apply Now</button>
+        <!-- Job Card 3 -->
+        <div class="bg-white rounded-3xl shadow-lg p-6 hover:scale-105 transform transition duration-300" data-aos="fade-up" data-aos-delay="300">
+          <div class="flex items-center gap-4 mb-4">
+            <i class="bi bi-palette text-green-600 text-3xl"></i>
+            <h5 class="text-xl font-bold">Handicraft Artisan</h5>
           </div>
+          <p class="flex items-center gap-2 text-gray-500 mb-3"><i class="bi bi-geo-alt"></i> Jaipur, Rajasthan</p>
+          <p class="text-gray-700 mb-4">Work on traditional crafts with local artisans. Flexible hours.</p>
+          <button class="bg-green-600 text-white px-5 py-2 rounded-xl font-semibold hover:bg-green-700 transition transform hover:scale-105">Apply Now</button>
         </div>
-        <div class="col-md-4">
-  <div class="job-card">
-    <h5>Dairy Farm Assistant</h5>
-    <p><i class="bi bi-geo-alt"></i> Kolhapur, Maharashtra</p>
-    <p>Assist in milking and feeding livestock. Experience preferred.</p>
-    <button class="btn btn-apply">Apply Now</button>
-  </div>
-</div>
 
-<div class="col-md-4">
-  <div class="job-card">
-    <h5>Local Tour Guide</h5>
-    <p><i class="bi bi-geo-alt"></i> Udaipur, Rajasthan</p>
-    <p>Guide tourists through local attractions. Must know English and local language.</p>
-    <button class="btn btn-apply">Apply Now</button>
-  </div>
-</div>
+        <!-- Job Card 4 -->
+        <div class="bg-white rounded-3xl shadow-lg p-6 hover:scale-105 transform transition duration-300" data-aos="fade-up" data-aos-delay="400">
+          <div class="flex items-center gap-4 mb-4">
+            <i class="bi bi-droplet text-green-600 text-3xl"></i>
+            <h5 class="text-xl font-bold">Dairy Farm Assistant</h5>
+          </div>
+          <p class="flex items-center gap-2 text-gray-500 mb-3"><i class="bi bi-geo-alt"></i> Kolhapur, Maharashtra</p>
+          <p class="text-gray-700 mb-4">Assist in milking and feeding livestock. Experience preferred.</p>
+          <button class="bg-green-600 text-white px-5 py-2 rounded-xl font-semibold hover:bg-green-700 transition transform hover:scale-105">Apply Now</button>
+        </div>
 
-<div class="col-md-4">
-  <div class="job-card">
-    <h5>Handloom Weaver</h5>
-    <p><i class="bi bi-geo-alt"></i> Varanasi, Uttar Pradesh</p>
-    <p>Create traditional handloom products. Knowledge of weaving techniques required.</p>
-    <button class="btn btn-apply">Apply Now</button>
-  </div>
-</div>
+        <!-- Job Card 5 -->
+        <div class="bg-white rounded-3xl shadow-lg p-6 hover:scale-105 transform transition duration-300" data-aos="fade-up" data-aos-delay="500">
+          <div class="flex items-center gap-4 mb-4">
+            <i class="bi bi-compass text-green-600 text-3xl"></i>
+            <h5 class="text-xl font-bold">Local Tour Guide</h5>
+          </div>
+          <p class="flex items-center gap-2 text-gray-500 mb-3"><i class="bi bi-geo-alt"></i> Udaipur, Rajasthan</p>
+          <p class="text-gray-700 mb-4">Guide tourists through local attractions. Must know English and local language.</p>
+          <button class="bg-green-600 text-white px-5 py-2 rounded-xl font-semibold hover:bg-green-700 transition transform hover:scale-105">Apply Now</button>
+        </div>
+
+        <!-- Job Card 6 -->
+        <div class="bg-white rounded-3xl shadow-lg p-6 hover:scale-105 transform transition duration-300" data-aos="fade-up" data-aos-delay="600">
+          <div class="flex items-center gap-4 mb-4">
+            <i class="bi bi-kanban text-green-600 text-3xl"></i>
+            <h5 class="text-xl font-bold">Handloom Weaver</h5>
+          </div>
+          <p class="flex items-center gap-2 text-gray-500 mb-3"><i class="bi bi-geo-alt"></i> Varanasi, Uttar Pradesh</p>
+          <p class="text-gray-700 mb-4">Create traditional handloom products. Knowledge of weaving techniques required.</p>
+          <button class="bg-green-600 text-white px-5 py-2 rounded-xl font-semibold hover:bg-green-700 transition transform hover:scale-105">Apply Now</button>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- Footer -->
-  <footer class="footer text-white pt-5 pb-3">
-    <div class="container">
-      <p class="text-center text-white-50 mb-0">&copy; 2025 Rural Job Connector. All rights reserved.</p>
+  <footer class="bg-green-800 text-white py-6" data-aos="fade-up">
+    <div class="max-w-6xl mx-auto px-4 text-center text-gray-200">
+      &copy; 2025 Rural Job Connector. All rights reserved.
     </div>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Initialize AOS -->
+  <script>
+    AOS.init({
+      duration: 1000,
+      once: true
+    });
+  </script>
+
 </body>
 </html>

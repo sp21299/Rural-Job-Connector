@@ -32,6 +32,9 @@ public class UserService {
     }
 
 
+    public User getUserByEmail(String email) {
+        return userRepository.findByEmail(email);
+    }
    public boolean loginUser(UserDto userDto) {
     User user = userRepository.findByEmail(userDto.getEmail());
     if (user != null && passwordEncoder.matches(userDto.getPassword(), user.getPassword())) {
@@ -40,7 +43,27 @@ public class UserService {
     else
     {
        return false; // login failed
+    }  
     }
+    public User findByEmail(String email) {
+        return userRepository.findByEmail(email);
+    }
+    public void updateUser(User updatedUser, String email) {
+        User existingUser = userRepository.findByEmail(email);
+        if (existingUser != null) {
+            // Update fields
+            existingUser.setName(updatedUser.getName());
+            existingUser.setLocation(updatedUser.getLocation());
+            existingUser.setSkills(updatedUser.getSkills());
+            existingUser.setExperience(updatedUser.getExperience());
+            // Save updated user
+            userRepository.save(existingUser);
+        }
+    }
+
+    public void updateUser(User user) {
+          userRepository.save(user);
+        }
 }
 
-}
+

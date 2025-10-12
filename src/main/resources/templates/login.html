@@ -12,11 +12,19 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <!-- Custom CSS -->
   <link rel="stylesheet" href="login.css">
+  <!-- AOS Library -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      AOS.init({ duration: 1000, once: true });
+    });
+  </script>
 </head>
 <body>
 
   <!-- Navbar -->
-  <nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow-sm">
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow-sm" data-aos="fade-down">
     <div class="container">
       <a class="navbar-brand fw-bold" href="#">🌿 Rural Job Connector</a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
@@ -43,7 +51,7 @@
       <div class="row justify-content-center align-items-center min-vh-100">
         
         <!-- Left side - info panel -->
-        <div class="col-lg-6 d-none d-lg-block">
+        <div class="col-lg-6 d-none d-lg-block" data-aos="fade-right">
           <div class="text-dark p-5">
             <h1 class="fw-bold">Welcome to Rural Job Connector</h1>
             <p class="lead mt-3">
@@ -51,45 +59,45 @@
             </p>
             <img src="https://tse3.mm.bing.net/th/id/OIP.gBD08_H0gWnSsGgLLV8JHQHaFX?w=4604&h=3340&rs=1&pid=ImgDetMain&o=7&rm=3" 
                  alt="Login Illustration" 
-                 class="img-fluid mt-4 rounded">
+                 class="img-fluid mt-4 rounded" data-aos="zoom-in">
           </div>
         </div>
 
         <!-- Right side - login form -->
-        <div class="col-lg-5 col-md-8">
-          <div class="login-card shadow p-5 rounded-4 bg-white">
+        <div class="col-lg-5 col-md-8" data-aos="fade-left">
+          <div class="login-card shadow p-5 rounded-4 bg-white" data-aos="fade-up" data-aos-delay="100">
             <h2 class="text-center mb-4 fw-bold">Sign In</h2>
 
             <!-- Social Login Buttons -->
-            <div class="d-grid gap-2 mb-4">
+            <div class="d-grid gap-2 mb-4" data-aos="fade-up" data-aos-delay="200">
               <button class="btn btn-outline-dark"><i class="bi bi-google me-2"></i>Login with Google</button>
               <button class="btn btn-outline-primary"><i class="bi bi-facebook me-2"></i>Login with Facebook</button>
             </div>
-            <div class="text-center text-muted mb-3">or login with email</div>
+            <div class="text-center text-muted mb-3" data-aos="fade-up" data-aos-delay="300">or login with email</div>
 
-            <div th:if="${error}" class="alert alert-danger text-center" th:text="${error}"></div>
+            <div th:if="${error}" class="alert alert-danger text-center" th:text="${error}" data-aos="fade-up" data-aos-delay="400"></div>
 
             <!-- Login Form -->
             <form th:action="@{/login}" method="post">
-              <div class="mb-3">
+              <div class="mb-3" data-aos="fade-up" data-aos-delay="500">
                 <label for="email" class="form-label fw-semibold">Email address</label>
                 <input type="email" class="form-control form-control-lg" id="email" name="email" placeholder="Enter your email" required>
               </div>
-              <div class="mb-3">
+              <div class="mb-3" data-aos="fade-up" data-aos-delay="600">
                 <label for="password" class="form-label fw-semibold">Password</label>
                 <input type="password" class="form-control form-control-lg" name="password" id="password" placeholder="Enter your password" required>
               </div>
-              <div class="d-flex justify-content-between align-items-center mb-4">
+              <div class="d-flex justify-content-between align-items-center mb-4" data-aos="fade-up" data-aos-delay="700">
                 <div class="form-check">
                   <input class="form-check-input" type="checkbox" id="rememberMe">
                   <label class="form-check-label" for="rememberMe">Remember me</label>
                 </div>
                 <a href="/forgot-password" class="text-decoration-none">Forgot Password?</a>
               </div>
-              <div class="d-grid mb-3">
+              <div class="d-grid mb-3" data-aos="fade-up" data-aos-delay="800">
                 <button type="submit" class="btn btn-primary btn-lg fw-bold">Login</button>
               </div>
-              <p class="text-center text-muted mb-0">Don't have an account? <a href="/register" class="fw-bold text-success">Sign Up</a></p>
+              <p class="text-center text-muted mb-0" data-aos="fade-up" data-aos-delay="900">Don't have an account? <a href="/register" class="fw-bold text-success">Sign Up</a></p>
             </form>
           </div>
         </div>
@@ -99,7 +107,7 @@
   </section>
 
   <!-- Footer -->
-  <footer class="footer text-white pt-5 pb-3">
+  <footer class="footer text-white pt-5 pb-3" data-aos="fade-up">
     <div class="container">
       <div class="row">
         <div class="col-md-6 mb-3">

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modern UI Sample</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-800 font-[Inter]">
+
+  <!-- Navbar -->
+  <nav class="bg-white shadow-md sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+      <h1 class="text-2xl font-bold text-indigo-600">MyApp</h1>
+      <ul class="hidden md:flex space-x-8 font-medium">
+        <li><a href="#" class="hover:text-indigo-600 transition">Home</a></li>
+        <li><a href="#" class="hover:text-indigo-600 transition">Features</a></li>
+        <li><a href="#" class="hover:text-indigo-600 transition">About</a></li>
+        <li><a href="#" class="hover:text-indigo-600 transition">Contact</a></li>
+      </ul>
+      <button class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg transition">
+        Sign In
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="flex flex-col items-center justify-center text-center py-20 px-4 bg-gradient-to-br from-indigo-500 via-purple-600 to-pink-500 text-white">
+    <h2 class="text-4xl md:text-5xl font-bold mb-4">Build Better, Faster, and Smarter</h2>
+    <p class="max-w-2xl text-lg opacity-90 mb-6">
+      A modern web UI built with Tailwind CSS. Clean, responsive, and beautiful — ready to use.
+    </p>
+    <div class="space-x-4">
+      <button class="bg-white text-indigo-700 font-semibold px-6 py-2 rounded-lg shadow hover:scale-105 transition">
+        Get Started
+      </button>
+      <button class="border border-white px-6 py-2 rounded-lg hover:bg-white/10 transition">
+        Learn More
+      </button>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="max-w-6xl mx-auto py-16 px-6 grid grid-cols-1 md:grid-cols-3 gap-10">
+    <div class="bg-white p-6 rounded-2xl shadow-lg hover:-translate-y-1 transition">
+      <div class="text-indigo-600 text-3xl mb-4">⚡</div>
+      <h3 class="font-semibold text-xl mb-2">Fast Performance</h3>
+      <p class="text-gray-500">Optimized with Tailwind for blazing-fast UI development and smooth rendering.</p>
+    </div>
+
+    <div class="bg-white p-6 rounded-2xl shadow-lg hover:-translate-y-1 transition">
+      <div class="text-indigo-600 text-3xl mb-4">🎨</div>
+      <h3 class="font-semibold text-xl mb-2">Modern Design</h3>
+      <p class="text-gray-500">Clean, elegant, and fully responsive components that adapt to any device.</p>
+    </div>
+
+    <div class="bg-white p-6 rounded-2xl shadow-lg hover:-translate-y-1 transition">
+      <div class="text-indigo-600 text-3xl mb-4">🔒</div>
+      <h3 class="font-semibold text-xl mb-2">Secure & Reliable</h3>
+      <p class="text-gray-500">Built with best practices to ensure a smooth and safe experience.</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-gray-400 py-10 mt-16">
+    <div class="max-w-6xl mx-auto text-center space-y-4">
+      <h4 class="text-white text-lg font-semibold">MyApp</h4>
+      <p class="text-sm">© 2025 MyApp. All rights reserved.</p>
+      <div class="space-x-4">
+        <a href="#" class="hover:text-white transition">Privacy</a>
+        <a href="#" class="hover:text-white transition">Terms</a>
+        <a href="#" class="hover:text-white transition">Support</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
