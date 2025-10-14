@@ -53,8 +53,16 @@ public class UserController {
         // Store useful info in session
         session.setAttribute("email", fullUser.getEmail());
         session.setAttribute("username", fullUser.getName()); // <-- here is your username
+        session.setAttribute("role", fullUser.getRole());
+        session.setAttribute("userId", fullUser.getId());
 
-        return "redirect:/worker/home";
+        if("employer".equals(fullUser.getRole())) {
+            return "redirect:/employer/home"; // redirect to employer dashboard
+        }
+        else
+        {
+            return "redirect:/worker/home"; // redirect to worker dashboard
+        }
     } else {
         model.addAttribute("error", "Invalid email or password");
         return "login"; // reload login page with error

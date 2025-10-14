@@ -20,11 +20,11 @@ public class Job {
     private String title;
     private String description;
     private String status;
-    private String employer;
     private String location;
     private String date;
     @ManyToOne
     @JoinColumn(name = "user_id")
     private User user; 
+    private String salary;
     
 }
